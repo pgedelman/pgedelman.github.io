@@ -9,7 +9,7 @@ Welcome to the repository for my personal portfolio website. This project showca
 The site is a single page: an introduction with headline numbers, featured projects, work and research experience, and contact links. All text lives in one data file, so updating the site means editing `src/data/content.ts`.
 
 ### Key Features
-*   **Editorial layout:** Off-white paper, charcoal ink, and one cobalt accent. Newsreader for headings, IBM Plex Sans for body text, IBM Plex Mono for dates and figures.
+*   **Editorial layout:** Off-white paper, charcoal ink, and one blue accent (#2da3df, carried over from earlier versions). Newsreader for headings, IBM Plex Sans for body text, IBM Plex Mono for dates and figures.
 *   **Projects:** Three featured projects as numbered rows with measured results, followed by a compact list of other projects.
 *   **Skill highlight:** Hover a skill to dim projects that don't use it.
 *   **Experience:** Rows with a date column; longer roles expand on demand.
