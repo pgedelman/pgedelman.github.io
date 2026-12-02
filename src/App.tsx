@@ -125,6 +125,7 @@ function ProjectCard({ p, hl, onHover }: { p: Project; hl: string | null; onHove
         <h3>{p.name}</h3>
         <p className="proj__blurb">{p.blurb}</p>
         <p className="proj__desc">{p.description}</p>
+        {p.metrics && <p className="proj__metrics">{p.metrics}</p>}
         <div className="chips">{p.skills.map(s => <span key={s} className={hl === s ? 'is-on' : ''}>{s}</span>)}</div>
         <span className="proj__cta">View repository ↗</span>
       </Tile>
@@ -299,7 +300,7 @@ export default function App() {
         <Contact onResume={() => setModal('resume')} />
       </main>
       <CommandPalette open={palette} onClose={() => setPalette(false)} commands={commands} />
-      <PdfModal open={modal === 'resume'} onClose={() => setModal(null)} title="Paul Edelman, Resume" subtitle="Fall 2026" src={RESUME_PDF} downloadName="Edelman Resume.pdf" accent={ACCENTS.blue} />
+      <PdfModal open={modal === 'resume'} onClose={() => setModal(null)} title="Paul Edelman, Resume" subtitle="Dec 2026" src={RESUME_PDF} downloadName="Edelman Resume.pdf" accent={ACCENTS.blue} />
       <PdfModal open={modal === 'research'} onClose={() => setModal(null)} title={research.title} subtitle="Delaware State University · 2022 – 2023" src={research.pdf} downloadName="Edelman - Air-quality Maps Abstract.pdf" accent={ACCENTS.red} ink="#fff" />
     </div>
   );

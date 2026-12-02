@@ -11,7 +11,7 @@ export const ACCENTS: Record<Accent, string> = {
   red: 'rgb(189, 67, 67)',
 };
 
-export const RESUME_PDF = '/assets/Edelman Resume F2026.pdf';
+export const RESUME_PDF = '/assets/Edelman Resume.pdf';
 export const ABSTRACT_PDF = '/assets/Summer Symposium Abstract_PM Team_Khan.docx.pdf';
 
 export const profile = {
@@ -22,14 +22,14 @@ export const profile = {
   school: 'CS + Applied Math @ University of Delaware',
   grad: 'May 2027',
   intro:
-    "I'm a Computer Science and Applied Mathematics student at the University of Delaware, graduating May 2027. " +
+    "I'm a Computer Science and Applied Mathematics student at the University of Delaware, graduating May 2027, " +
+    'and a sensor researcher (DoD/NSF-funded work presented at the DSU Summer Symposium 2022). ' +
     "I gravitate toward the parts of a system most people don't have to think about: consensus protocols, container " +
     'internals, the layer under the framework. Between coursework, 300+ LeetCode problems, and internships at DELJIS ' +
     "and AirGreen, I've built everything from fault-tolerant distributed systems to real-time data pipelines.",
   links: {
     linkedin: 'https://www.linkedin.com/in/paul-edelman/',
     github: 'https://github.com/pgedelman',
-    instagram: 'https://www.instagram.com/pedelman2/',
     leetcode: 'https://leetcode.com/u/pgedelman/',
   },
 };
@@ -48,7 +48,7 @@ export const stats: Stat[] = [
   { value: 90, suffix: '%', label: 'faster deploys', accent: 'red', source: 'DELJIS' },
   { value: 40, suffix: '%', label: 'lower query latency', accent: 'red', source: 'AirGreen' },
   { value: 300, suffix: '+', label: 'LeetCode problems', accent: 'blue', source: 'LeetCode' },
-  { value: 100, prefix: '<', suffix: 'ms', label: 'real-time sync latency', accent: 'gold', source: 'Whiteboard' },
+  { value: 15, prefix: '<', suffix: 'ms', label: 'median sync latency', accent: 'gold', source: 'Whiteboard' },
 ];
 
 /** Short brag badges, used in hero strips, tickers and the terminal. */
@@ -143,11 +143,11 @@ export const experiences: Experience[] = [
     year: 2022,
     accent: 'red',
     kind: 'research',
-    highlight: 'Built Raspberry Pi air-quality sensors for a DoD/NSF-funded study',
+    highlight: 'Built Raspberry Pi air-quality sensors; presented at the DSU Summer Symposium 2022 (DoD/NSF-funded)',
     bullets: [
       'Configured an Alphasense OPC-N3 optical sensor via Raspberry Pi to output PM2.5 / PM10 air-quality readings with user-editable features.',
       'Integrated wind, temperature, humidity, and GPS sensors with Raspberry Pi and Arduino for field monitoring across Kent County.',
-      'First author of the resulting symposium abstract, "Air-quality Maps from Networked Sensors in the Kent County Region."',
+      'First author of the resulting abstract, "Air-quality Maps from Networked Sensors in the Kent County Region," presented at the DSU Summer Symposium 2022.',
     ],
     skills: ['Python', 'Raspberry Pi', 'Arduino', 'IoT'],
     pdf: ABSTRACT_PDF,
@@ -200,6 +200,8 @@ export interface Project {
   accent: Accent;
   award?: string;
   metric?: string;
+  /** Optional measured-results line shown under the description. */
+  metrics?: string;
 }
 
 export const projects: Project[] = [
@@ -212,6 +214,8 @@ export const projects: Project[] = [
     skills: ['Go', 'Distributed Systems', 'Raft', 'Testing'],
     accent: 'gold',
     metric: 'Raft from scratch',
+    metrics:
+      'Sub-250ms p99 leader election (avg 172–183ms) across 3–7 node clusters · 50ms median commit latency to a majority · ~97K commits/sec batch-replication throughput · verified thread-safe and race-condition-free under concurrent load',
   },
   {
     name: 'FootPrint',
@@ -238,10 +242,10 @@ export const projects: Project[] = [
     link: 'https://github.com/pgedelman/fancy-whiteboard',
     blurb: 'Real-time multi-user canvas',
     description:
-      'React frontend and Node/Express backend synced over WebSockets so many people can draw on the same canvas with sub-100ms latency. MongoDB keeps state consistent across sessions; optimistic UI keeps drawing instant.',
+      'React frontend and Node/Express backend synced over WebSockets so many people can draw on the same canvas with sub-15ms median / sub-85ms p95 broadcast latency, 280,000+ messages/sec at 100 concurrent users, load-tested from 1 to 400 users. MongoDB keeps state consistent across sessions; optimistic UI keeps drawing instant.',
     skills: ['React', 'Socket.io', 'Node.js', 'MongoDB'],
     accent: 'gold',
-    metric: '<100ms sync',
+    metric: '<15ms p50',
   },
   {
     name: 'PredictSports',

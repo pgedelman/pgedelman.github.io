@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#0a0a0b" />
     <meta
       name="description"
-      content="Paul Edelman: software engineer (distributed systems), University of Delaware CS + Applied Math, published sensor researcher."
+      content="Paul Edelman: software engineer (distributed systems), University of Delaware CS + Applied Math, sensor researcher (DoD/NSF-funded)."
     />
     <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
     <!--
@@ -24,13 +24,41 @@
       work correctly both with client-side routing and a non-root public URL.
       Learn how to configure a non-root public URL by running `npm run build`.
     -->
-    <title>Paul Edelman</title>
+    <title>Paul Edelman · Software Engineer, Distributed Systems</title>
+    <link rel="canonical" href="https://paul-edelman.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Paul Edelman" />
+    <meta property="og:title" content="Paul Edelman · Software Engineer, Distributed Systems" />
+    <meta property="og:description" content="Paul Edelman: software engineer (distributed systems), University of Delaware CS + Applied Math, sensor researcher (DoD/NSF-funded)." />
+    <meta property="og:url" content="https://paul-edelman.com/" />
+    <meta property="og:image" content="https://paul-edelman.com/logo512.png" />
+    <meta property="og:image:alt" content="Paul Edelman logo" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Paul Edelman · Software Engineer, Distributed Systems" />
+    <meta name="twitter:description" content="Paul Edelman: software engineer (distributed systems), University of Delaware CS + Applied Math, sensor researcher (DoD/NSF-funded)." />
+    <meta name="twitter:image" content="https://paul-edelman.com/logo512.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..600,0..100&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   </head>
   <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <noscript>
+      <main style="max-width:680px;margin:40px auto;padding:0 20px;font-family:system-ui,sans-serif;line-height:1.55;color:#e8e8ea;background:#0a0a0b">
+        <h1>Paul Edelman</h1>
+        <p>Software engineer (distributed systems) and Computer Science + Applied Mathematics student at the University of Delaware, graduating May 2027, and a sensor researcher (DoD/NSF-funded work presented at the DSU Summer Symposium 2022).</p>
+        <h2>Projects</h2>
+        <ul>
+          <li><a href="https://github.com/pgedelman/ticker">Ticker</a>: fault-tolerant market-data distribution in Go, built on a from-scratch Raft implementation.</li>
+          <li><a href="https://github.com/pgedelman/mini-docker-clone">minictl</a>: a container runtime in C on raw Linux syscalls (namespaces, rootless UID/GID mapping, cgroups v2).</li>
+          <li><a href="https://github.com/pgedelman/fancy-whiteboard">Collaborative Whiteboard</a>: real-time multi-user canvas over WebSockets with sub-15ms median broadcast latency.</li>
+        </ul>
+        <p>
+          <a href="https://www.linkedin.com/in/paul-edelman/">LinkedIn</a> ·
+          <a href="https://github.com/pgedelman">GitHub</a> ·
+          <a href="%PUBLIC_URL%/assets/Edelman%20Resume.pdf">Resume (PDF)</a>
+        </p>
+      </main>
+    </noscript>
     <div id="root"></div>
     <!--
       This HTML file is a template.
