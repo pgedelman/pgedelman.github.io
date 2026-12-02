@@ -131,7 +131,6 @@ function Projects() {
     <section id="projects" className="sec sec--projects">
       <header className="sec__head">
         <h2>Projects</h2>
-        <p>Systems work first.<span className="hover-hint"> Hover a skill to see which projects use it.</span></p>
       </header>
       <div className="filter" aria-label="Skills used across projects">
         {allSkills.map(s => (
