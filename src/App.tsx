@@ -1,9 +1,8 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import './styles/site.css';
 import picture from './images/profile.png';
 import PdfModal from './components/PdfModal';
 import Links from './components/Links';
-import CommandPalette, { Command } from './components/CommandPalette';
 import {
   RESUME_PDF, profile, stats, projects, experiences, research, skillGroups, Project, Experience as Exp,
 } from './data/content';
@@ -19,7 +18,7 @@ const SECTION_IDS = SECTIONS.map(s => s.id);
 const go = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
 const pad = (n: number) => String(n).padStart(2, '0');
 
-function Topbar({ onPalette, onResume }: { onPalette: () => void; onResume: () => void }) {
+function Topbar({ onResume }: { onResume: () => void }) {
   const active = useActiveSection(SECTION_IDS);
   return (
     <header className="top">
@@ -31,8 +30,7 @@ function Topbar({ onPalette, onResume }: { onPalette: () => void; onResume: () =
           ))}
         </nav>
         <div className="top__actions">
-          <Links size={18} />
-          <button className="kbtn" onClick={onPalette} aria-label="Open search">Search <kbd>Ctrl K</kbd></button>
+          <Links size={26} />
           <button className="btn btn--ink" onClick={onResume}>Resume</button>
         </div>
       </div>
@@ -133,13 +131,12 @@ function Projects() {
     <section id="projects" className="sec sec--projects">
       <header className="sec__head">
         <h2>Projects</h2>
-        <p>Systems work first. Pick a skill to see which projects use it.</p>
+        <p>Systems work first.<span className="hover-hint"> Hover a skill to see which projects use it.</span></p>
       </header>
-      <div className="filter" role="group" aria-label="Filter projects by skill">
+      <div className="filter" aria-label="Skills used across projects">
         {allSkills.map(s => (
-          <button key={s} onClick={() => setHl(h => (h === s ? null : s))} className={hl === s ? 'is-on' : ''} aria-pressed={hl === s}>{s}</button>
+          <span key={s} onMouseEnter={() => setHl(s)} onMouseLeave={() => setHl(null)} className={hl === s ? 'is-on' : ''}>{s}</span>
         ))}
-        {hl && <button className="filter__clear" onClick={() => setHl(null)}>Clear</button>}
       </div>
       <ol className="feats">
         {featured.map((p, i) => <FeaturedRow key={p.name} p={p} n={i + 1} hl={hl} />)}
@@ -225,36 +222,16 @@ function Contact({ onResume }: { onResume: () => void }) {
 
 export default function App() {
   const [modal, setModal] = useState<'resume' | 'research' | null>(null);
-  const [palette, setPalette] = useState(false);
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); setPalette(p => !p); }
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, []);
-
-  const commands: Command[] = useMemo(() => [
-    ...SECTIONS.map(s => ({ id: s.id, label: s.label, hint: 'section', run: () => go(s.id) })),
-    { id: 'resume', label: 'Open resume', hint: 'PDF', run: () => setModal('resume') },
-    ...projects.map(p => ({ id: p.name, label: p.name, hint: `project · ${p.blurb}`, run: () => window.open(p.link, '_blank') })),
-    { id: 'gh', label: 'GitHub', hint: 'link', run: () => window.open(profile.links.github, '_blank') },
-    { id: 'li', label: 'LinkedIn', hint: 'link', run: () => window.open(profile.links.linkedin, '_blank') },
-    { id: 'lc', label: 'LeetCode', hint: 'link', run: () => window.open(profile.links.leetcode, '_blank') },
-    { id: 'research', label: 'DSU research abstract', hint: 'PDF', run: () => setModal('research') },
-  ], []);
 
   return (
     <div className="app">
-      <Topbar onPalette={() => setPalette(true)} onResume={() => setModal('resume')} />
+      <Topbar onResume={() => setModal('resume')} />
       <main>
         <About onResume={() => setModal('resume')} />
         <Projects />
         <Experience onPdf={() => setModal('research')} />
       </main>
       <Contact onResume={() => setModal('resume')} />
-      <CommandPalette open={palette} onClose={() => setPalette(false)} commands={commands} />
       <PdfModal open={modal === 'resume'} onClose={() => setModal(null)} title="Paul Edelman, Resume" subtitle="Dec 2026" src={RESUME_PDF} downloadName="Edelman Resume.pdf" />
       <PdfModal open={modal === 'research'} onClose={() => setModal(null)} title={research.title} subtitle="Delaware State University · 2022 – 2023" src={research.pdf} downloadName="Edelman - Air-quality Maps Abstract.pdf" />
     </div>

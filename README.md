@@ -11,9 +11,8 @@ The site is a single page: an introduction with headline numbers, featured proje
 ### Key Features
 *   **Editorial layout:** Off-white paper, charcoal ink, and one cobalt accent. Newsreader for headings, IBM Plex Sans for body text, IBM Plex Mono for dates and figures.
 *   **Projects:** Three featured projects as numbered rows with measured results, followed by a compact list of other projects.
-*   **Skill filter:** Pick a skill to dim projects that don't use it.
+*   **Skill highlight:** Hover a skill to dim projects that don't use it.
 *   **Experience:** Rows with a date column; longer roles expand on demand.
-*   **Command palette:** Press `Ctrl K` / `⌘ K` to jump to any section, project, or the resume.
 *   **In-page PDF viewer:** Resume and research abstract open in a modal with download and open-in-new-tab options.
 *   **No-JavaScript fallback:** `public/index.html` has a plain summary with links for visitors and crawlers that don't run JavaScript.
 
@@ -64,7 +63,7 @@ npm run deploy   # builds, then pushes build/ to gh-pages
 
 *   `src/data/content.ts`: All site text: profile, stats, projects, experience, skills.
 *   `src/App.tsx`: Page sections (hero, projects, experience, contact).
-*   `src/components`: Command palette, PDF modal, social links.
+*   `src/components`: PDF modal, social links.
 *   `src/hooks.ts`: Active-section hook for the nav.
 *   `src/styles/site.css`: All styling, including the color tokens.
 
