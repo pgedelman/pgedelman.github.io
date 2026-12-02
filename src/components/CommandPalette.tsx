@@ -4,7 +4,6 @@ export interface Command {
   id: string;
   label: string;
   hint: string;
-  accent: string;
   run: () => void;
 }
 
@@ -64,13 +63,11 @@ export default function CommandPalette({ open, onClose, commands }: Props) {
             <li
               key={c.id}
               className={i === sel ? 'is-sel' : ''}
-              style={{ '--accent': c.accent } as React.CSSProperties}
               onMouseEnter={() => setSel(i)}
               onClick={() => fire(c)}
             >
-              <i />
               <span>{c.label}</span>
-              <em>{c.hint}</em>
+              <small>{c.hint}</small>
             </li>
           ))}
           {results.length === 0 && <li className="palette__empty">No matches</li>}

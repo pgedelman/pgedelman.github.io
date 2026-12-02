@@ -1,16 +1,5 @@
 // Single source of truth for site content. Every design reads from here.
 
-// Color meaning: blue = me (identity, education, honors, personal links)
-//                gold = things I built (projects, tools)
-//                red  = work and hiring (roles, results at jobs, contact)
-export type Accent = 'gold' | 'blue' | 'red';
-
-export const ACCENTS: Record<Accent, string> = {
-  gold: 'rgb(240, 173, 59)',
-  blue: '#2da3df',
-  red: 'rgb(189, 67, 67)',
-};
-
 export const RESUME_PDF = '/assets/Edelman Resume.pdf';
 export const ABSTRACT_PDF = '/assets/Summer Symposium Abstract_PM Team_Khan.docx.pdf';
 
@@ -24,8 +13,8 @@ export const profile = {
   intro:
     "I'm a Computer Science and Applied Mathematics student at the University of Delaware, graduating May 2027, " +
     'and a sensor researcher (DoD/NSF-funded work presented at the DSU Summer Symposium 2022). ' +
-    "I gravitate toward the parts of a system most people don't have to think about: consensus protocols, container " +
-    'internals, the layer under the framework. Between coursework, 300+ LeetCode problems, and internships at DELJIS ' +
+    "I gravitate toward the parts of a system most people don't have to think about: consensus protocols and container " +
+    'internals. Between coursework, 300+ LeetCode problems, and internships at DELJIS ' +
     "and AirGreen, I've built everything from fault-tolerant distributed systems to real-time data pipelines.",
   links: {
     linkedin: 'https://www.linkedin.com/in/paul-edelman/',
@@ -40,26 +29,14 @@ export interface Stat {
   prefix?: string;
   suffix: string;
   label: string;
-  accent: Accent;
   source: string;
 }
 
 export const stats: Stat[] = [
-  { value: 90, suffix: '%', label: 'faster deploys', accent: 'red', source: 'DELJIS' },
-  { value: 40, suffix: '%', label: 'lower query latency', accent: 'red', source: 'AirGreen' },
-  { value: 300, suffix: '+', label: 'LeetCode problems', accent: 'blue', source: 'LeetCode' },
-  { value: 15, prefix: '<', suffix: 'ms', label: 'median sync latency', accent: 'gold', source: 'Whiteboard' },
-];
-
-/** Short brag badges, used in hero strips, tickers and the terminal. */
-export const badges: { text: string; accent: Accent }[] = [
-  { text: '2nd place · HenHacks', accent: 'gold' },
-  { text: 'Raft consensus from scratch', accent: 'blue' },
-  { text: 'Honors · 3.7 GPA', accent: 'red' },
-  { text: '−90% deploy time at DELJIS', accent: 'gold' },
-  { text: '−40% query latency at AirGreen', accent: 'blue' },
-  { text: '300+ LeetCode problems', accent: 'red' },
-  { text: 'Container runtime in raw C syscalls', accent: 'gold' },
+  { value: 90, suffix: '%', label: 'faster deploys', source: 'DELJIS' },
+  { value: 40, suffix: '%', label: 'lower query latency', source: 'AirGreen' },
+  { value: 300, suffix: '+', label: 'LeetCode problems', source: 'LeetCode' },
+  { value: 15, prefix: '<', suffix: 'ms', label: 'median sync latency', source: 'Whiteboard' },
 ];
 
 export interface Experience {
@@ -69,7 +46,6 @@ export interface Experience {
   place: string;
   dates: string;
   year: number;
-  accent: Accent;
   kind: 'work' | 'research' | 'teaching' | 'practice';
   highlight: string; // the one-line win
   bullets: string[];
@@ -87,7 +63,6 @@ export const experiences: Experience[] = [
     place: 'Dover, DE',
     dates: 'Jun 2026 – Aug 2026',
     year: 2026,
-    accent: 'red',
     kind: 'work',
     highlight: 'Cut deployment time ~90% with a Kubernetes-inspired orchestrator',
     bullets: [
@@ -106,7 +81,6 @@ export const experiences: Experience[] = [
     place: 'New Castle, DE',
     dates: 'May 2025 – Sep 2025',
     year: 2025,
-    accent: 'red',
     kind: 'work',
     highlight: 'Reduced query latency 40% on high-volume IoT analytics',
     bullets: [
@@ -124,7 +98,6 @@ export const experiences: Experience[] = [
     place: 'Newark, DE',
     dates: 'Aug 2024 – May 2025',
     year: 2024,
-    accent: 'red',
     kind: 'teaching',
     highlight: 'Taught data structures, algorithms & debugging to CS students',
     bullets: [
@@ -141,7 +114,6 @@ export const experiences: Experience[] = [
     place: 'Dover, DE',
     dates: '2022 – 2023',
     year: 2022,
-    accent: 'red',
     kind: 'research',
     highlight: 'Built Raspberry Pi air-quality sensors; presented at the DSU Summer Symposium 2022 (DoD/NSF-funded)',
     bullets: [
@@ -160,7 +132,6 @@ export const experiences: Experience[] = [
     place: 'Online',
     dates: '2022 – Present',
     year: 2022,
-    accent: 'blue',
     kind: 'practice',
     highlight: '300+ problems solved in C++, weekly contests',
     bullets: [
@@ -197,9 +168,10 @@ export interface Project {
   blurb: string;
   description: string;
   skills: string[];
-  accent: Accent;
   award?: string;
   metric?: string;
+  /** Shown as a full numbered row; the rest go in the compact list. */
+  featured?: boolean;
   /** Optional measured-results line shown under the description. */
   metrics?: string;
 }
@@ -207,12 +179,12 @@ export interface Project {
 export const projects: Project[] = [
   {
     name: 'Ticker',
+    featured: true,
     link: 'https://github.com/pgedelman/ticker',
     blurb: 'Fault-tolerant market data on Raft',
     description:
       'A market-data distribution system in Go, built on a from-scratch Raft implementation: leader election, log replication, crash recovery. Message ordering stays correct even when nodes go down, and a test suite simulates node failures to prove it.',
     skills: ['Go', 'Distributed Systems', 'Raft', 'Testing'],
-    accent: 'gold',
     metric: 'Raft from scratch',
     metrics:
       'Sub-250ms p99 leader election (avg 172–183ms) across 3–7 node clusters · 50ms median commit latency to a majority · ~97K commits/sec batch-replication throughput · verified thread-safe and race-condition-free under concurrent load',
@@ -224,27 +196,26 @@ export const projects: Project[] = [
     description:
       'A spending-to-carbon tracker that connects to your bank through Plaid, scores every transaction by carbon impact, and rewards greener choices. Built the React/Vite frontend, Express backend, and the Plaid integration.',
     skills: ['React', 'Express', 'Plaid API', 'Tailwind CSS'],
-    accent: 'gold',
     award: '2nd place · HenHacks',
   },
   {
     name: 'minictl',
+    featured: true,
     link: 'https://github.com/pgedelman/mini-docker-clone',
     blurb: 'Container runtime in C',
     description:
       'A container runtime built from scratch in C: chroot sandboxing, Linux namespaces, rootless UID/GID mapping, and cgroups v2 resource limits, directly on raw syscalls. No libcontainer, no runc.',
     skills: ['C', 'Linux', 'Namespaces', 'cgroups'],
-    accent: 'gold',
     metric: 'Raw syscalls only',
   },
   {
     name: 'Collaborative Whiteboard',
+    featured: true,
     link: 'https://github.com/pgedelman/fancy-whiteboard',
     blurb: 'Real-time multi-user canvas',
     description:
       'React frontend and Node/Express backend synced over WebSockets so many people can draw on the same canvas with sub-15ms median / sub-85ms p95 broadcast latency, 280,000+ messages/sec at 100 concurrent users, load-tested from 1 to 400 users. MongoDB keeps state consistent across sessions; optimistic UI keeps drawing instant.',
     skills: ['React', 'Socket.io', 'Node.js', 'MongoDB'],
-    accent: 'gold',
     metric: '<15ms p50',
   },
   {
@@ -254,7 +225,6 @@ export const projects: Project[] = [
     description:
       'Scraped decades of NFL game data with Playwright into MySQL, then trained a neural network in TensorFlow/PyTorch to forecast outcomes, covering the full pipeline from raw data to trained model.',
     skills: ['Python', 'SQL', 'TensorFlow', 'PyTorch', 'Playwright'],
-    accent: 'gold',
     metric: 'Decades of NFL data',
   },
   {
@@ -264,13 +234,12 @@ export const projects: Project[] = [
     description:
       'A block-puzzle game with a JavaScript front end and Python/Flask backend. Smash-Bot is a PyTorch model trained to play it, learning patterns that lead to high scores.',
     skills: ['JavaScript', 'Python', 'Flask', 'PyTorch'],
-    accent: 'gold',
   },
 ];
 
-export const skillGroups: { label: string; accent: Accent; items: string[] }[] = [
-  { label: 'Languages', accent: 'gold', items: ['Python', 'JavaScript', 'C#', 'Go', 'C/C++', 'Java', 'SQL'] },
-  { label: 'Systems', accent: 'gold', items: ['Linux', 'Podman', 'Docker', 'systemd', 'Kubernetes', 'Raft', 'GitLab CI/CD'] },
-  { label: 'Web', accent: 'gold', items: ['React', 'Node.js', 'Express', 'REST', 'WebSockets'] },
-  { label: 'Data & ML', accent: 'gold', items: ['PostgreSQL', 'MySQL', 'MongoDB', 'TensorFlow', 'PyTorch', 'pandas'] },
+export const skillGroups: { label: string; items: string[] }[] = [
+  { label: 'Languages', items: ['Python', 'JavaScript', 'C#', 'Go', 'C/C++', 'Java', 'SQL'] },
+  { label: 'Systems', items: ['Linux', 'Podman', 'Docker', 'systemd', 'Kubernetes', 'Raft', 'GitLab CI/CD'] },
+  { label: 'Web', items: ['React', 'Node.js', 'Express', 'REST', 'WebSockets'] },
+  { label: 'Data & ML', items: ['PostgreSQL', 'MySQL', 'MongoDB', 'TensorFlow', 'PyTorch', 'pandas'] },
 ];

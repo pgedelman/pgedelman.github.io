@@ -4,27 +4,27 @@ Welcome to the repository for my personal portfolio website. This project showca
 
 **Live Site:** [paul-edelman.com](https://paul-edelman.com)
 
-## 🚀 About The Project
+## About The Project
 
-This website serves as a central hub for my professional identity. It is designed to be clean, responsive, and interactive, providing visitors with an overview of my technical capabilities and career journey.
+The site is a single page: an introduction with headline numbers, featured projects, work and research experience, and contact links. All text lives in one data file, so updating the site means editing `src/data/content.ts`.
 
 ### Key Features
-*   **Edge-anchored layout:** Each section has its own color and panels that attach to the side of the screen (About blue, Projects gold, Experience red, Contact red).
-*   **Color meaning:** Blue marks personal items, gold marks things I've built, and red marks work and hiring.
-*   **Skill filtering:** Hover or tap a skill to dim projects that don't use it; hover a project to light up its skills (shown in a floating strip if the bar is off screen).
-*   **Expandable experience timeline:** Every role shows its key bullets, with longer ones expanding on demand.
+*   **Editorial layout:** Off-white paper, charcoal ink, and one cobalt accent. Newsreader for headings, IBM Plex Sans for body text, IBM Plex Mono for dates and figures.
+*   **Projects:** Three featured projects as numbered rows with measured results, followed by a compact list of other projects.
+*   **Skill filter:** Pick a skill to dim projects that don't use it.
+*   **Experience:** Rows with a date column; longer roles expand on demand.
 *   **Command palette:** Press `Ctrl K` / `⌘ K` to jump to any section, project, or the resume.
 *   **In-page PDF viewer:** Resume and research abstract open in a modal with download and open-in-new-tab options.
-*   **Responsive:** Tuned for desktop down to 360px-wide phones; respects reduced-motion settings.
+*   **No-JavaScript fallback:** `public/index.html` has a plain summary with links for visitors and crawlers that don't run JavaScript.
 
-## 🛠️ Built With
+## Built With
 
 *   **Framework:** [React](https://reactjs.org/)
 *   **Language:** [TypeScript](https://www.typescriptlang.org/)
 *   **Styling:** CSS3 (Custom responsive layouts)
 *   **Deployment:** GitHub Pages
 
-## 💻 Getting Started
+## Getting Started
 
 To run this project locally, follow these steps:
 
@@ -50,7 +50,7 @@ To run this project locally, follow these steps:
     ```
     The app will run in development mode at `http://localhost:3000`.
 
-## 🚢 Deployment
+## Deployment
 
 The site is served by GitHub Pages from the `gh-pages` branch. To publish:
 
@@ -60,15 +60,15 @@ npm run deploy   # builds, then pushes build/ to gh-pages
 
 `public/CNAME` keeps the `paul-edelman.com` custom domain in every deploy.
 
-## 📂 Project Structure
+## Project Structure
 
 *   `src/data/content.ts`: All site text: profile, stats, projects, experience, skills.
 *   `src/App.tsx`: Page sections (hero, projects, experience, contact).
 *   `src/components`: Command palette, PDF modal, social links.
-*   `src/hooks.ts`: Scroll, in-view, and count-up hooks.
+*   `src/hooks.ts`: Active-section hook for the nav.
 *   `src/styles/site.css`: All styling, including the color tokens.
 
-## 📫 Contact
+## Contact
 
 Paul Edelman - LinkedIn
 
