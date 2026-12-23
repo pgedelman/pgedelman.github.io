@@ -58,7 +58,7 @@ export interface Experience {
 export const experiences: Experience[] = [
   {
     id: 'deljis',
-    role: 'Software Engineer',
+    role: 'Software Engineering Intern',
     org: 'DELJIS',
     place: 'Dover, DE',
     dates: 'Jun 2026 – Aug 2026',
@@ -72,7 +72,7 @@ export const experiences: Experience[] = [
       'Built a REST API as the orchestration backbone, plus a developer-facing CLI for plan registration, deployment control, health monitoring, and local-plan dev mode.',
       'Automated hotfix delivery via declarative plan updates instead of code redeploys, cutting deployment time approximately 90%.',
     ],
-    skills: ['C#', 'Podman', 'systemd', 'Linux', 'Kubernetes', 'GitLab CI/CD'],
+    skills: ['C#', 'Podman', 'systemd', 'Linux', 'GitLab CI/CD'],
   },
   {
     id: 'airgreen',
@@ -87,7 +87,7 @@ export const experiences: Experience[] = [
       'Developed and optimized Python data pipelines for ingesting, cleaning, and storing real-time IoT sensor data at scale.',
       'Applied thermodynamic equations and statistical models to monitor system efficiency, turning raw telemetry into actionable performance insights.',
       'Implemented SQL/PostgreSQL schema optimizations and indexing, reducing query latency by 40% in high-volume analytics workloads.',
-      'Integrated predictive analytics into operational workflows, improving uptime forecasts and enabling proactive maintenance.',
+      'Built a data pipeline connecting Grafana sensor data to Python analysis, replacing hours of manual data cleaning.',
     ],
     skills: ['Python', 'SQL', 'PostgreSQL', 'pandas', 'NumPy'],
   },
@@ -99,9 +99,9 @@ export const experiences: Experience[] = [
     dates: 'Aug 2024 – May 2025',
     year: 2024,
     kind: 'teaching',
-    highlight: 'Taught data structures, algorithms & debugging to CS students',
+    highlight: 'Taught Python, data structures, algorithms & debugging to intro CS students',
     bullets: [
-      'Led weekly lab sessions and office hours on Python, data structures, algorithms, and systems-level debugging.',
+      'Led lab sessions and office hours for the introductory Python course, teaching data structures, algorithms, and debugging.',
       'Built supplementary materials and debugging workshops using Jupyter and GitHub to model good practice.',
       'Collaborated with faculty to align the curriculum with industry software engineering practices.',
     ],
@@ -112,14 +112,14 @@ export const experiences: Experience[] = [
     role: 'Sensor Developer / Researcher',
     org: 'Delaware State University',
     place: 'Dover, DE',
-    dates: '2022 – 2023',
+    dates: 'Jun 2022 – Aug 2022',
     year: 2022,
     kind: 'research',
     highlight: 'Built Raspberry Pi air-quality sensors; presented at the DSU Summer Symposium 2022 (DoD/NSF-funded)',
     bullets: [
       'Configured an Alphasense OPC-N3 optical sensor via Raspberry Pi to output PM2.5 / PM10 air-quality readings with user-editable features.',
       'Integrated wind, temperature, humidity, and GPS sensors with Raspberry Pi and Arduino for field monitoring across Kent County.',
-      'First author of the resulting abstract, "Air-quality Maps from Networked Sensors in the Kent County Region," presented at the DSU Summer Symposium 2022.',
+      'Co-authored and presented "Air-quality Maps from Networked Sensors in the Kent County Region" at the DSU Summer Symposium 2022.',
     ],
     skills: ['Python', 'Raspberry Pi', 'Arduino', 'IoT'],
     pdf: ABSTRACT_PDF,
@@ -183,11 +183,11 @@ export const projects: Project[] = [
     link: 'https://github.com/pgedelman/ticker',
     blurb: 'Fault-tolerant market data on Raft',
     description:
-      'A market-data distribution system in Go, built on a from-scratch Raft implementation: leader election, log replication, crash recovery. Message ordering stays correct even when nodes go down, and a test suite simulates node failures to prove it.',
+      'A market-data distribution system in Go, built on a from-scratch Raft implementation: leader election, log replication, automatic failover, node recovery. Message ordering stays correct even when nodes go down, and a test suite simulates node failures to prove it.',
     skills: ['Go', 'Distributed Systems', 'Raft', 'Testing'],
     metric: 'Raft from scratch',
     metrics:
-      'Sub-250ms p99 leader election (avg 172–183ms) across 3–7 node clusters · 50ms median commit latency to a majority · ~97K commits/sec batch-replication throughput · verified thread-safe and race-condition-free under concurrent load',
+      'Sub-200ms median leader election across 3–7 node clusters · commit latency cut from 50ms to ~1ms · 125K+ commits/sec on 7 nodes · verified thread-safe and race-condition-free under concurrent load',
   },
   {
     name: 'FootPrint',
@@ -196,7 +196,7 @@ export const projects: Project[] = [
     description:
       'A spending-to-carbon tracker that connects to your bank through Plaid, scores every transaction by carbon impact, and rewards greener choices. Built the React/Vite frontend, Express backend, and the Plaid integration.',
     skills: ['React', 'Express', 'Plaid API', 'Tailwind CSS'],
-    award: '2nd place · HenHacks',
+    award: '2nd place, Automation Systems & Public Infrastructure · HenHacks 2026',
   },
   {
     name: 'minictl',
@@ -214,7 +214,7 @@ export const projects: Project[] = [
     link: 'https://github.com/pgedelman/fancy-whiteboard',
     blurb: 'Real-time multi-user canvas',
     description:
-      'React frontend and Node/Express backend synced over WebSockets so many people can draw on the same canvas with sub-15ms median / sub-85ms p95 broadcast latency, 280,000+ messages/sec at 100 concurrent users, load-tested from 1 to 400 users. MongoDB keeps state consistent across sessions; optimistic UI keeps drawing instant.',
+      'React frontend and Node/Express backend synced over WebSockets so many people can draw on the same canvas with 280,000+ messages/sec and sub-15ms median / sub-85ms p95 broadcast latency at 100 concurrent users. MongoDB keeps state consistent across sessions; optimistic UI keeps drawing instant.',
     skills: ['React', 'Socket.io', 'Node.js', 'MongoDB'],
     metric: '<15ms p50',
   },
@@ -223,9 +223,9 @@ export const projects: Project[] = [
     link: 'https://github.com/pgedelman/PredictSports',
     blurb: 'NFL outcome forecasting',
     description:
-      'Scraped decades of NFL game data with Playwright into MySQL, then trained a neural network in TensorFlow/PyTorch to forecast outcomes, covering the full pipeline from raw data to trained model.',
-    skills: ['Python', 'SQL', 'TensorFlow', 'PyTorch', 'Playwright'],
-    metric: 'Decades of NFL data',
+      'Scraped 59 seasons of NFL data (14,125 games) with Playwright into MySQL, engineered 924 features per game, and trained a PyTorch LSTM to forecast outcomes, testing on the 13 most recent seasons.',
+    skills: ['Python', 'SQL', 'PyTorch', 'Playwright'],
+    metric: '59 NFL seasons',
   },
   {
     name: 'Block-Smash',
@@ -239,7 +239,7 @@ export const projects: Project[] = [
 
 export const skillGroups: { label: string; items: string[] }[] = [
   { label: 'Languages', items: ['Python', 'JavaScript', 'C#', 'Go', 'C/C++', 'Java', 'SQL'] },
-  { label: 'Systems', items: ['Linux', 'Podman', 'Docker', 'systemd', 'Kubernetes', 'Raft', 'GitLab CI/CD'] },
+  { label: 'Systems', items: ['Linux', 'Podman', 'Docker', 'systemd', 'Raft', 'GitLab CI/CD'] },
   { label: 'Web', items: ['React', 'Node.js', 'Express', 'REST', 'WebSockets'] },
   { label: 'Data & ML', items: ['PostgreSQL', 'MySQL', 'MongoDB', 'TensorFlow', 'PyTorch', 'pandas'] },
 ];
