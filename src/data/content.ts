@@ -102,10 +102,10 @@ export const experiences: Experience[] = [
     highlight: 'Taught Python, data structures, algorithms & debugging to intro CS students',
     bullets: [
       'Led lab sessions and office hours for the introductory Python course, teaching data structures, algorithms, and debugging.',
-      'Built supplementary materials and ran debugging workshops for a course taught with Jupyter and GitHub.',
+      'Ran debugging workshops and built supplementary materials to help students find and fix errors in their own Python code.',
       'Collaborated with faculty to align the curriculum with industry software engineering practices.',
     ],
-    skills: ['Python', 'Data Structures', 'Algorithms', 'Git'],
+    skills: ['Python', 'Data Structures', 'Algorithms', 'Jupyter', 'Git'],
   },
   {
     id: 'dsu',
@@ -239,7 +239,7 @@ export const projects: Project[] = [
 
 export const skillGroups: { label: string; items: string[] }[] = [
   { label: 'Languages', items: ['Python', 'JavaScript', 'C#', 'Go', 'C/C++', 'Java', 'SQL'] },
-  { label: 'Systems', items: ['Linux', 'Podman', 'Docker', 'systemd', 'Raft', 'GitLab CI/CD'] },
+  { label: 'Systems', items: ['Linux', 'Podman', 'Docker', 'Kubernetes-inspired container orchestration', 'systemd', 'Raft', 'GitLab CI/CD'] },
   { label: 'Web', items: ['React', 'Node.js', 'Express', 'REST', 'WebSockets'] },
   { label: 'Data & ML', items: ['PostgreSQL', 'MySQL', 'MongoDB', 'TensorFlow', 'PyTorch', 'pandas'] },
 ];
