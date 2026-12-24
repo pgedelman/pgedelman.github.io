@@ -102,7 +102,7 @@ export const experiences: Experience[] = [
     highlight: 'Taught Python, data structures, algorithms & debugging to intro CS students',
     bullets: [
       'Led lab sessions and office hours for the introductory Python course, teaching data structures, algorithms, and debugging.',
-      'Built supplementary materials and debugging workshops using Jupyter and GitHub to model good practice.',
+      'Built supplementary materials and ran debugging workshops for a course taught with Jupyter and GitHub.',
       'Collaborated with faculty to align the curriculum with industry software engineering practices.',
     ],
     skills: ['Python', 'Data Structures', 'Algorithms', 'Git'],
