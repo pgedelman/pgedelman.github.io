@@ -14,7 +14,7 @@ export const profile = {
     "I'm a Computer Science and Applied Mathematics student at the University of Delaware, graduating May 2027, " +
     'and a sensor researcher (DoD/NSF-funded work presented at the DSU Summer Symposium 2022). ' +
     "I gravitate toward the parts of a system most people don't have to think about: consensus protocols and container " +
-    'internals. Between coursework, 300+ LeetCode problems, and internships at DELJIS ' +
+    'internals. Between coursework, 300+ LeetCode problems, and internships at the Delaware Criminal Justice Information System ' +
     "and AirGreen, I've built everything from fault-tolerant distributed systems to real-time data pipelines.",
   links: {
     linkedin: 'https://www.linkedin.com/in/paul-edelman/',
@@ -33,7 +33,7 @@ export interface Stat {
 }
 
 export const stats: Stat[] = [
-  { value: 90, suffix: '%', label: 'faster deploys', source: 'DELJIS' },
+  { value: 90, suffix: '%', label: 'faster deploys', source: 'Delaware Criminal Justice Information System' },
   { value: 40, suffix: '%', label: 'lower query latency', source: 'AirGreen' },
   { value: 300, suffix: '+', label: 'LeetCode problems', source: 'LeetCode' },
   { value: 15, prefix: '<', suffix: 'ms', label: 'median sync latency', source: 'Whiteboard' },
@@ -59,7 +59,7 @@ export const experiences: Experience[] = [
   {
     id: 'deljis',
     role: 'Software Engineering Intern',
-    org: 'DELJIS',
+    org: 'Delaware Criminal Justice Information System',
     place: 'Dover, DE',
     dates: 'Jun 2026 – Aug 2026',
     year: 2026,
